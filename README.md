@@ -66,6 +66,13 @@ A growing collection of solutions and practice in data structures and algorithms
 
 > **SatyaPath note:** This is a hackathon prototype. Institutional data and source checks are synthetic; it does not connect to live AICTE systems or make official regulatory decisions.
 
+## 🎲 Take a break: Snakes & Ladders
+
+Challenge a friend to a quick two-player game! Roll the dice, climb ladders, avoid snakes, and be the first to reach square 100.
+
+[![▶ Play Snakes & Ladders](https://img.shields.io/badge/▶%20Play-Snakes%20%26%20Ladders-2ea44f?style=for-the-badge)](https://htmlpreview.github.io/?https://github.com/khandelwalaryan2307-wq/khandelwalaryan2307-wq/blob/main/snake-and-ladders.html)
+[View the game source](https://github.com/khandelwalaryan2307-wq/khandelwalaryan2307-wq/blob/main/snake-and-ladders.html)
+
 ## Tools I reach for
 
 <div align="center">

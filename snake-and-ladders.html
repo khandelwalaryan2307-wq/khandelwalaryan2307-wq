@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Snakes &amp; Ladders</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101827;
+      color: #eef4ff;
+      --tile-size: min(8.7vw, 58px);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 28px 16px; }
+    main { width: min(100%, 760px); margin: 0 auto; }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); }
+    .intro { color: #b6c4d9; margin: 8px 0 22px; }
+    .game { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 20px; align-items: start; }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      border: 2px solid #53627a;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px #0005;
+      aspect-ratio: 1;
+    }
+    .cell {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 3px;
+      min-width: 0;
+      background: #1b2940;
+      border: 1px solid #34445d;
+      font-size: clamp(8px, 1.8vw, 13px);
+      color: #dce7f7;
+    }
+    .cell:nth-child(odd) { background: #22334d; }
+    .cell.special { background: #263d52; }
+    .number { font-weight: 700; }
+    .mark { position: absolute; right: 2px; top: 1px; font-size: clamp(8px, 1.7vw, 12px); }
+    .tokens { position: absolute; left: 2px; right: 2px; bottom: 2px; display: flex; justify-content: center; gap: 2px; }
+    .token { width: clamp(7px, 1.8vw, 13px); height: clamp(7px, 1.8vw, 13px); border: 1px solid white; border-radius: 50%; box-shadow: 0 1px 3px #0009; }
+    .p1 { background: #ff6b6b; }
+    .p2 { background: #62c6ff; }
+    .panel { padding: 16px; background: #1a2639; border: 1px solid #34445d; border-radius: 12px; }
+    .turn { display: flex; align-items: center; gap: 9px; font-weight: 700; }
+    .turn .token { flex: 0 0 auto; width: 14px; height: 14px; }
+    .dice { margin: 20px 0 12px; text-align: center; font-size: 4.5rem; line-height: 1; }
+    button { width: 100%; padding: 11px 14px; border: 0; border-radius: 8px; background: #73e0ad; color: #10251c; font: inherit; font-weight: 800; cursor: pointer; }
+    button:hover { background: #98f0c5; }
+    button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    #status { min-height: 68px; margin: 14px 0 8px; color: #d1def0; line-height: 1.5; }
+    .legend { display: grid; gap: 8px; margin-top: 16px; color: #c1cee0; font-size: .9rem; }
+    .legend p { margin: 0; }
+    .rules { color: #b6c4d9; font-size: .88rem; line-height: 1.5; margin-top: 14px; }
+    @media (max-width: 620px) {
+      body { padding: 20px 10px; }
+      .game { grid-template-columns: 1fr; }
+      .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; align-items: center; }
+      .turn, #status, .legend, .rules { grid-column: 1 / -1; }
+      .dice { margin: 0; font-size: 3.5rem; }
+      button { align-self: center; }
+      #status { min-height: 0; margin: 4px 0; }
+      .legend { grid-template-columns: 1fr 1fr; margin-top: 4px; }
+      .rules { margin-top: 0; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .token { transition: transform .18s ease; }
+      button { transition: background .15s ease; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🐍 Snakes &amp; Ladders 🪜</h1>
+    <p class="intro">A classic two-player race to square 100. Pass the keyboard—or the device—to your opponent!</p>
+    <div class="game">
+      <div id="board" class="board" role="img" aria-label="Snakes and Ladders game board from square 1 to 100"></div>
+      <section class="panel" aria-label="Game controls">
+        <div id="turn" class="turn" aria-live="polite"></div>
+        <div id="dice" class="dice" aria-label="Die">⚄</div>
+        <button id="roll" type="button">Roll the dice</button>
+        <p id="status" aria-live="polite">Player 1 goes first. Roll to begin!</p>
+        <div class="legend" aria-label="Board legend">
+          <p>🪜 Ladder: 3→22, 8→30, 28→55, 58→77, 75→86, 80→99</p>
+          <p>🐍 Snake: 17→4,  ofrecer</p>
+        </div>
+        <p class="rules">Roll a six-sided die and move forward. Land on a ladder to climb or a snake to slide down. You need an exact roll to reach 100. First player to 100 wins!</p>
+      </section>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const ladders = new Map([[3, 22], [8, 30], [28, 55], [58, 77], [75, 86], [80, 99]]);
+      const snakes = new Map([[17, 4], [52, 29], [57, 40], [62, 18], [88, 69], [95, 75], [97, 78]]);
+      const players = [{ name: "Player 1", position: 0, color: "p1" }, { name: "Player 2", position: 0, color: "p2" }];
+      const dieFaces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+      let current = 0;
+      let finished = false;
+      let lastRoll = 5;
+      const board = document.getElementById("board");
+      const turn = document.getElementById("turn");
+      const die = document.getElementById("dice");
+      const status = document.getElementById("status");
+      const rollButton = document.getElementById("roll");
+      const cells = new Map();
+
+      function gridPosition(square) {
+        const rowFromBottom = Math.floor((square - 1) / 10);
+        const offset = (square - 1) % 10;
+        return {
+          row: 10 - rowFromBottom,
+          column: rowFromBottom % 2 === 0 ? offset + 1 : 10 - offset
+        };
+      }
+
+      for (let square = 1; square <= 100; square++) {
+        const cell = document.createElement("div");
+        const pos = gridPosition(square);
+        cell.className = "cell";
+        cell.style.gridRow = String(pos.row);
+        cell.style.gridColumn = String(pos.column);
+        const marker = ladders.has(square) ? "🪜" : snakes.has(square) ? "🐍" : "";
+        if (marker) cell.classList.add("special");
+        cell.innerHTML = `<span class="number">${square}</span>${marker ? `<span class="mark" aria-hidden="true">${marker}</span>` : ""}<span class="tokens"></span>`;
+        board.appendChild(cell);
+        cells.set(square, cell.querySelector(".tokens"));
+      }
+
+      function render() {
+        for (const tokenContainer of cells.values()) tokenContainer.replaceChildren();
+        for (const player of players) {
+          if (player.position === 0) continue;
+          const token = document.createElement("span");
+          token.className = `token ${player.color}`;
+          token.setAttribute("aria-label", `${player.name} on square ${player.position}`);
+          cells.get(player.position).appendChild(token);
+        }
+        const active = players[current];
+        turn.innerHTML = `<span class="token ${active.color}" aria-hidden="true"></span>${finished ? "Game over" : `${active.name}'s turn`}`;
+        rollButton.disabled = finished;
+      }
+
+      rollButton.addEventListener("click", () => {
+        if (finished) return;
+        const roll = Math.floor(Math.random() * 6) + 1;
+        lastRoll = roll;
+        die.textContent = dieFaces[roll - 1];
+        const player = players[current];
+        let message = `${player.name} rolled ${roll}. `;
+        const next = player.position + roll;
+        if (next > 100) {
+          message += `Need an exact roll to reach 100, so stay on ${player.position || "start"}.`;
+        } else {
+          player.position = next;
+          message += `Moved to ${next}.`;
+          if (ladders.has(next)) {
+            player.position = ladders.get(next);
+            message += ` Climbed a ladder to ${player.position}!`;
+          } else if (snakes.has(next)) {
+            player.position = snakes.get(next);
+            message += ` Oh no—a snake sent you down to ${player.position}.`;
+          }
+          if (player.position === 100) {
+            finished = true;
+            message += ` ${player.name} wins! 🎉`;
+          }
+        }
+        status.textContent = message;
+        if (!finished) current = 1 - current;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
