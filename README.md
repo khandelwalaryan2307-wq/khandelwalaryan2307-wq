@@ -1,65 +1,82 @@
 <div align="center">
 
-# Aryan Khandelwal
+<img src="assets/header.svg" alt="Aryan Khandelwal, 2nd-year B.Tech IT student. I build AI tools for real-world problems." width="100%">
 
-### Software developer building practical web products and applied-AI prototypes.
-
-I take ideas from problem framing to working prototypes, with a focus on clear
-workflows, explainable results, and tools that help people make better-informed
-decisions.
-
-[Projects](https://github.com/khandelwalaryan2307-wq?tab=repositories) ·
-[GitHub](https://github.com/khandelwalaryan2307-wq)
+<a href="https://www.linkedin.com/in/aryan-khandelwal-979bb3362/"><img src="https://img.shields.io/badge/LinkedIn-Connect-1f6feb?style=for-the-badge&labelColor=161b22" alt="LinkedIn"></a>
+<a href="https://leetcode.com/u/ARYAN__KHANDELWAL/"><img src="https://img.shields.io/badge/LeetCode-180%2B_solved-d29922?style=for-the-badge&labelColor=161b22" alt="LeetCode: 180+ solved"></a>
+<a href="https://github.com/khandelwalaryan2307-wq?tab=repositories"><img src="https://img.shields.io/badge/GitHub-Projects-238636?style=for-the-badge&labelColor=161b22" alt="GitHub projects"></a>
 
 </div>
 
----
+## Hi, I'm Aryan 👋
 
-## Selected work
+I'm a second-year B.Tech IT student at **Bhagwan Parshuram Institute of Technology**. I like taking a real problem and turning it into something people can actually run, mostly with Python, React and applied AI.
 
-### [Borderwatch / Drishti](https://github.com/khandelwalaryan2307-wq/borderwatch)
+- 🏆 Built two prototypes for **Smart India Hackathon 2026**
+- 🧩 Solved **180+ LeetCode problems** in C++, and still going
+- 🤝 Always up for **hackathons, collaborations and open source**
 
-An SIH 2026 prototype for reviewing live and recorded video, surfacing events,
-and keeping an auditable record. The project documentation describes its demo
-scope, evaluation limits, and deployment considerations.
+## Featured projects
 
-`Python` `FastAPI` `React` `TypeScript`
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### [Drishti](https://github.com/khandelwalaryan2307-wq/Drishti)
+
+Video intelligence for existing CCTV cameras. It finds a specific person, reads number plates and warns before someone crosses a restricted boundary, all on an ordinary CPU.
+
+`Python` `FastAPI` `PyTorch` `TypeScript`
+
+</td>
+<td width="50%" valign="top">
+
+### [SahiDisha Pocket](https://github.com/khandelwalaryan2307-wq/SahiDisha-Pocket)
+
+Turns a phone into a wrong-side riding detector. It learns the legal traffic direction by itself, scores near-misses and points to the missing U-turn behind them.
+
+`Python` `TypeScript`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
 ### [SatyaPath](https://github.com/khandelwalaryan2307-wq/SatyaPath)
 
-An SIH 2026 prototype for evidence-linked application review: configurable
-checks, findings with supporting evidence, reviewer decisions, and audit
-history. It uses synthetic demo records and does not connect to live AICTE
-systems or make official regulatory decisions.
+Checks institutional applications and links every finding to its evidence, with reviewer decisions kept in an audit trail. Prototype running on synthetic data.
 
-`Python` `TypeScript` `React`
+`Python` `FastAPI` `TypeScript`
+
+</td>
+<td width="50%" valign="top">
 
 ### [AI Digital Safety Assistant](https://github.com/khandelwalaryan2307-wq/AI-digital-safety-assistant)
 
-A browser-extension prototype exploring website-risk alerts, understandable
-explanations, and safer alternatives.
+A browser extension that flags risky websites, explains why they look unsafe and suggests safer alternatives.
 
-`JavaScript` `CSS` `HTML`
+`JavaScript` `HTML` `CSS`
 
-### [LeetCode Solutions](https://github.com/khandelwalaryan2307-wq/LeetcodeSolutions)
+</td>
+</tr>
+</table>
 
-C++ solutions and practice with data structures and algorithms.
+**Also on my profile:** [Spendly](https://github.com/khandelwalaryan2307-wq/spendly), a Flask expense tracker · [Tesk Trak](https://github.com/khandelwalaryan2307-wq/tesk-trak), employee productivity and rewards · [LeetCode Solutions](https://github.com/khandelwalaryan2307-wq/LeetcodeSolutions) in C++
 
-## Toolkit
+## Tech stack
 
-**Languages:** Python, TypeScript, JavaScript, C++  
-**Frameworks and tools:** React, FastAPI, SQLAlchemy, SQLite
+<div align="center">
+<img src="https://skillicons.dev/icons?i=cpp,python,js,ts,html,css,react,fastapi,flask,nodejs,pytorch,sqlite,git,github&theme=dark&perline=7" alt="C++, Python, JavaScript, TypeScript, HTML, CSS, React, FastAPI, Flask, Node.js, PyTorch, SQLite, Git, GitHub">
+</div>
 
-## How I approach engineering
+## My contributions, eaten by a snake 🐍
 
-- Make the core workflow useful before adding polish.
-- Keep automated results understandable and reviewable.
-- Be explicit about assumptions, test conditions, and limitations.
+<div align="center">
+<img src="https://raw.githubusercontent.com/khandelwalaryan2307-wq/khandelwalaryan2307-wq/output/snake.svg" alt="A snake eating the green squares of my GitHub contribution graph" width="100%">
+</div>
 
-## A little extra
+## Let's build something
 
-[Play my small Snakes & Ladders game](https://htmlpreview.github.io/?https://github.com/khandelwalaryan2307-wq/khandelwalaryan2307-wq/blob/main/snake-and-ladders.html) ·
-[Browse all repositories](https://github.com/khandelwalaryan2307-wq?tab=repositories)
+Putting together a hackathon team, or have an open-source project that needs a hand? [Message me on LinkedIn](https://www.linkedin.com/in/aryan-khandelwal-979bb3362/).
 
-For opportunities or collaboration, reach me through
-[GitHub](https://github.com/khandelwalaryan2307-wq).
+Got a minute? [Play my Snakes & Ladders game](https://htmlpreview.github.io/?https://github.com/khandelwalaryan2307-wq/khandelwalaryan2307-wq/blob/main/snake-and-ladders.html) 🎲
