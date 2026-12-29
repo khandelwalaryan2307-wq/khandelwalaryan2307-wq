@@ -12,11 +12,11 @@
 
 I'm a second-year B.Tech IT student at **Bhagwan Parshuram Institute of Technology**. I like taking a real problem and turning it into something people can actually run, mostly with Python, React and applied AI.
 
-- 🏆 Built two prototypes for **Smart India Hackathon 2026**
+- 🏆 **Winner of a hackathon at Chandigarh University** with 4,200+ registrations
 - 🧩 Solved **180+ LeetCode problems** in C++, and still going
 - 🤝 Always up for **hackathons, collaborations and open source**
 
-## Featured projects
+## Projects
 
 <table>
 <tr>
@@ -59,9 +59,47 @@ A browser extension that flags risky websites, explains why they look unsafe and
 
 </td>
 </tr>
-</table>
+<tr>
+<td width="50%" valign="top">
 
-**Also on my profile:** [Spendly](https://github.com/khandelwalaryan2307-wq/spendly), a Flask expense tracker · [Tesk Trak](https://github.com/khandelwalaryan2307-wq/tesk-trak), employee productivity and rewards · [LeetCode Solutions](https://github.com/khandelwalaryan2307-wq/LeetcodeSolutions) in C++
+### [EmpManager](https://github.com/khandelwalaryan2307-wq/Empmanager-by-PerformAi)
+
+An employee performance tracking website with a dashboard, leaderboard, profiles and a rewards page.
+
+`HTML` `CSS` `JavaScript`
+
+</td>
+<td width="50%" valign="top">
+
+### [Tesk Trak](https://github.com/khandelwalaryan2307-wq/tesk-trak)
+
+An employee productivity tracker with monthly rankings, where top performers earn credits to redeem for vouchers.
+
+`JavaScript` `React` `Tailwind CSS`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [Spendly](https://github.com/khandelwalaryan2307-wq/spendly)
+
+An expense tracker web app, currently in development. The landing, sign-up and login pages are designed, with expense tracking coming next.
+
+`Python` `Flask` `HTML` `CSS`
+
+</td>
+<td width="50%" valign="top">
+
+### [LeetCode Solutions](https://github.com/khandelwalaryan2307-wq/LeetcodeSolutions)
+
+My C++ solutions to LeetCode problems, organized by topic and synced as I solve them.
+
+`C++`
+
+</td>
+</tr>
+</table>
 
 ## Tech stack
 
